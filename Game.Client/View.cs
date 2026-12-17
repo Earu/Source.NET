@@ -383,6 +383,8 @@ public class ViewRender : IViewRender
 		// 	surface.DrawFilledRect(300 + btnsize + padsize, 800 + btnsize + padsize, 300 + btnsize + padsize + btnsize, 800 + btnsize + padsize + btnsize);
 		// }
 		render.PopView(GetFrustum());
+
+		clientMode.PostRender();
 	}
 
 	IEngineVGui? _enginevgui;
@@ -544,11 +546,15 @@ public class ViewRender : IViewRender
 		if (drew3dSkybox || skyboxVisible == SkyboxVisibility.NotVisible)
 			drawSkybox = false;
 
+		ParticleMgr.Instance.IncrementFrameCode();
+
 		DrawWorldAndEntities(drawSkybox, in viewRender, clearFlags);
 
 		DisableFog();
 
 		DebugViewRender.Draw3DDebuggingInfo(in viewRender);
+
+		clienteffects.DrawEffects(gpGlobals.FrameTime);
 
 		// todo
 		// if (r_flashlightdepthtexture.GetBool())

@@ -83,6 +83,7 @@ public class HLClient(IServiceProvider services, ClientGlobalVariables gpGlobals
 
 		modemanager.LevelInit(mapname);
 		ParticleMgr.Instance.LevelInit();
+		clienteffects.Flush();
 		ResetToneMapping(1.0f);
 		IGameSystem.LevelInitPreEntityAllSystems(mapname);
 #if GMOD_DLL

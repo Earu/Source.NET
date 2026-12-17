@@ -66,4 +66,6 @@ public partial class EnvWindShared
 	#if !CLIENT_DLL
 		// todo: onguststart/ongustend
 	#endif
+
+	public static void GetWindspeedAtTime(float time, out System.Numerics.Vector3 velocity) => velocity = default;
 }

@@ -30,4 +30,5 @@ public interface IClientMode
 	void OverrideView(ref ViewSetup setup);
 	bool ShouldDrawDetailObjects();
 	bool ShouldDrawParticles();
+	void PostRender();
 }

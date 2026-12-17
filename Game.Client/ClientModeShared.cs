@@ -112,6 +112,7 @@ public class ClientModeShared : GameEventListener, IClientMode
 
 	public bool ShouldDrawDetailObjects() => true;
 	public bool ShouldDrawParticles() => true;
+	public virtual void PostRender() => ParticleMgr.Instance.PostRender();
 
 	public void Enable() {
 		IPanel? root = enginevgui.GetPanel(VGuiPanelType.ClientDll);
